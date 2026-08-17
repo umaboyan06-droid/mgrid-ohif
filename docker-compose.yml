@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mini-shealth-postgres
+    environment:
+      POSTGRES_USER: shealth
+      POSTGRES_PASSWORD: shealth
+      POSTGRES_DB: mini_shealth
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shealth -d mini_shealth"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: mini-shealth-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: mini-shealth-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: shealth
+      RABBITMQ_DEFAULT_PASS: shealth
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  orthanc:
+    image: jodogne/orthanc:1.12.4
+    container_name: mini-shealth-orthanc
+    environment:
+      ORTHANC__NAME: "Mini SHealth Orthanc"
+      ORTHANC__HTTP_PORT: 8042
+      ORTHANC__REMOTE_ACCESS_ENABLED: "true"
+      ORTHANC__ORTHANC_EXPLORER_2_ENABLED: "true"
+      ORTHANC__DICOM_AET: "MINISHEALTH"
+      ORTHANC__DICOM_MODALITIES_STORE_SCP: "true"
+    ports:
+      - "8042:8042"
+      - "4242:4242"
+    volumes:
+      - orthanc_data:/var/lib/orthanc/db
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  orthanc_data:

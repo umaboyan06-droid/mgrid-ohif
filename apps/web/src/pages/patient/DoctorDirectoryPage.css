@@ -1,0 +1,17 @@
+.doctor-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .doctor-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.page-loading {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}

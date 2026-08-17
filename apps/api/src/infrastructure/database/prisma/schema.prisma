@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATIENT
+  DOCTOR
+  RADIOLOGIST
+  ADMIN
+}
+
+enum StudyStatus {
+  CREATED
+  QUEUED
+  AI_PROCESSING
+  AI_COMPLETE
+  RADIOLOGIST_REVIEW
+  RADIOLOGIST_ACCEPTED
+  REPORT_GENERATED
+  FAILED
+}
+
+enum AssignmentStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  RETRYING
+}
+
+enum JobType {
+  ORTHANC_PUSH
+  QUEUE_PUBLISH
+  AI_PROCESS
+  CALLBACK_PROCESS
+  RADIOLOGIST_ASSIGN
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String   @map("password_hash")
+  fullName      String   @map("full_name")
+  role          Role     @default(PATIENT)
+  emailVerified Boolean  @default(false) @map("email_verified")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  uploadedStudies Study[]   @relation("UploaderStudies")
+  patientStudies  Study[]   @relation("PatientStudies")
+  assignedReviews Study[]   @relation("AssignedRadiologistStudies")
+  auditLogs       AuditLog[]
+  reports         Report[]
+  notifications   Notification[]
+
+  @@map("users")
+}
+
+model Study {
+  id                         String      @id @default(uuid())
+  patientId                  String      @map("patient_id")
+  patientName                String      @map("patient_name")
+  uploaderId                 String      @map("uploader_id")
+  radiologistId              String?     @map("radiologist_id")
+  fileObjectKey              String      @map("file_object_key")
+  fileName                   String      @map("file_name")
+  fileSize                   Int         @map("file_size")
+  modality                   String
+  description                String?
+  status                     StudyStatus @default(CREATED)
+  orthancInstanceId          String?     @map("orthanc_instance_id")
+  orthancSeriesId            String?     @map("orthanc_series_id")
+  aiStatus                   String?     @map("ai_status")
+  aiFindings                 Json?       @map("ai_findings")
+  aiProcessingStartedAt      DateTime?   @map("ai_processing_started_at")
+  aiCompletedAt              DateTime?   @map("ai_completed_at")
+  radiologistReviewStartedAt DateTime?   @map("radiologist_review_started_at")
+  assignmentStatus             AssignmentStatus @default(PENDING) @map("assignment_status")
+  assignmentAcceptedAt         DateTime?   @map("assignment_accepted_at")
+  assignmentRejectedAt         DateTime?   @map("assignment_rejected_at")
+  assignmentSource           String?     @map("assignment_source")
+  assignmentRequestedAt      DateTime?   @map("assignment_requested_at")
+  assignmentFailureReason    String?     @map("assignment_failure_reason")
+  reportGeneratedAt          DateTime?   @map("report_generated_at")
+  failedReason               String?     @map("failed_reason")
+  createdAt                  DateTime    @default(now()) @map("created_at")
+  updatedAt                  DateTime    @updatedAt @map("updated_at")
+
+  uploader    User        @relation("UploaderStudies", fields: [uploaderId], references: [id])
+  patient     User        @relation("PatientStudies", fields: [patientId], references: [id])
+  radiologist User?       @relation("AssignedRadiologistStudies", fields: [radiologistId], references: [id])
+  report      Report?
+  jobs        Job[]
+  auditLogs   AuditLog[]
+
+  @@index([patientId])
+  @@index([uploaderId])
+  @@index([radiologistId])
+  @@index([status])
+  @@index([assignmentStatus])
+  @@index([assignmentSource])
+  @@index([createdAt])
+  @@map("studies")
+}
+
+model Report {
+  id            String   @id @default(uuid())
+  studyId       String   @unique @map("study_id")
+  radiologistId String   @map("radiologist_id")
+  findings      String   @db.Text
+  notes         String?  @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  study       Study @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  radiologist User  @relation(fields: [radiologistId], references: [id])
+
+  @@map("reports")
+}
+
+model Job {
+  id           String    @id @default(uuid())
+  studyId      String    @map("study_id")
+  type         JobType
+  status       JobStatus @default(PENDING)
+  payload      Json?
+  result       Json?
+  errorMessage String?   @map("error_message")
+  attempts     Int       @default(0)
+  maxAttempts  Int       @default(3)
+  scheduledAt  DateTime  @default(now()) @map("scheduled_at")
+  startedAt    DateTime? @map("started_at")
+  completedAt  DateTime? @map("completed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  study Study @relation(fields: [studyId], references: [id], onDelete: Cascade)
+
+  @@index([studyId])
+  @@index([status, scheduledAt])
+  @@map("jobs")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  type      String
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  metadata  Json?    @map("metadata")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, read])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  studyId   String?  @map("study_id")
+  action    String
+  metadata  Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+  study Study? @relation(fields: [studyId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([studyId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

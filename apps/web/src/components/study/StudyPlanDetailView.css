@@ -1,0 +1,58 @@
+.study-plan-detail-view {
+  max-width: 40rem;
+}
+
+.study-plan-detail-view__description {
+  color: var(--color-text-secondary, #4b5563);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.study-plan-detail-view__section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.study-plan-detail-view__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.study-plan-detail-view__item {
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.study-plan-detail-view__item-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.study-plan-detail-view__item-label input[type='checkbox'] {
+  margin-top: 0.25rem;
+  cursor: pointer;
+}
+
+.study-plan-detail-view__item-label strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.study-plan-detail-view__item-label p {
+  color: var(--color-text-secondary, #4b5563);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.study-plan-detail-view__item-label input:checked + div strong {
+  text-decoration: line-through;
+  color: var(--color-text-secondary, #6b7280);
+}

@@ -1,0 +1,21 @@
+.ai-study-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ai-study-page__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  border: 1px dashed var(--color-border, #d1d5db);
+  border-radius: 0.75rem;
+  color: var(--color-text-secondary, #4b5563);
+}
+
+.ai-study-page__empty p {
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,53 @@
+.study-plan-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.study-plan-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.study-plan-card__date {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.study-plan-card__description {
+  color: var(--color-text-secondary, #4b5563);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.study-plan-card__stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.study-plan-card__progress {
+  font-weight: 600;
+}
+
+.study-plan-card__progress-bar {
+  height: 0.5rem;
+  background-color: var(--color-border, #e5e7eb);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.study-plan-card__progress-bar-fill {
+  height: 100%;
+  background-color: var(--color-primary, #2563eb);
+  transition: width 300ms ease;
+}
+
+.study-plan-card__actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+}

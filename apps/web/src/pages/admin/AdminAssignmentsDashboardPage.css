@@ -1,0 +1,38 @@
+.assignments-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.assignments-dashboard-metric {
+  text-align: center;
+}
+
+.assignments-dashboard-metric__value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.assignments-dashboard-config,
+.assignments-dashboard-workload {
+  grid-column: 1 / -1;
+}
+
+.assignments-dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.assignments-dashboard-table th,
+.assignments-dashboard-table td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.assignments-dashboard-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}

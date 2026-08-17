@@ -1,0 +1,27 @@
+export enum StudyStatus {
+  CREATED = "CREATED",
+  QUEUED = "QUEUED",
+  AI_PROCESSING = "AI_PROCESSING",
+  AI_COMPLETE = "AI_COMPLETE",
+  RADIOLOGIST_REVIEW = "RADIOLOGIST_REVIEW",
+  RADIOLOGIST_ACCEPTED = "RADIOLOGIST_ACCEPTED",
+  REPORT_GENERATED = "REPORT_GENERATED",
+  FAILED = "FAILED",
+}
+
+export enum AssignmentStatus {
+  PENDING = "PENDING",
+  ACCEPTED = "ACCEPTED",
+  REJECTED = "REJECTED",
+}
+
+export const studyStatusOrder: StudyStatus[] = [
+  StudyStatus.CREATED,
+  StudyStatus.QUEUED,
+  StudyStatus.AI_PROCESSING,
+  StudyStatus.AI_COMPLETE,
+  StudyStatus.RADIOLOGIST_REVIEW,
+  StudyStatus.RADIOLOGIST_ACCEPTED,
+  StudyStatus.REPORT_GENERATED,
+  StudyStatus.FAILED,
+];

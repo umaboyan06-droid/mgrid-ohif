@@ -1,0 +1,52 @@
+.appointments-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.doctor-appointment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.doctor-appointment-list__item {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.doctor-appointment-list__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.doctor-appointment-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.doctor-appointment-list__row strong {
+  display: block;
+}
+
+.doctor-appointment-list__time {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.doctor-appointment-list__reason {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin: 0 0 0.75rem;
+}
+
+.doctor-appointment-list__actions {
+  display: flex;
+  gap: 0.5rem;
+}
